@@ -163,6 +163,49 @@
       white-space: nowrap;
     }
 
+
+    #sleeping-beauty { scroll-margin-top: 0.8rem; }
+
+    .day { margin: 0 0 1.15rem; }
+    .day:last-child { margin-bottom: 0; }
+    .day h3 {
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      margin: 0 0 0.4rem;
+      color: var(--green-deep);
+    }
+    .timetable {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .timetable li {
+      display: grid;
+      grid-template-columns: 4.8rem minmax(0, 1fr);
+      gap: 0.2rem 0.75rem;
+      padding: 0.55rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .timetable li:first-child { border-top: 0; padding-top: 0.1rem; }
+    .timetable li:last-child { padding-bottom: 0.1rem; }
+    .timetable .time {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--green-deep);
+    }
+    .timetable .what { min-width: 0; }
+    .timetable .detail {
+      grid-column: 2;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .timetable a {
+      color: var(--green-mid);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .timetable a:hover, .timetable a:focus-visible { text-decoration: underline; }
+
     p, li { overflow-wrap: break-word; }
     p { margin: 0 0 0.7rem; }
     p:last-child { margin-bottom: 0; }
@@ -462,7 +505,7 @@
         <h2>This year’s panto</h2>
       </div>
       <p class="note">Paid in December 2025 from last year’s money, so it is not counted in this year’s Christmas pot.</p>
-      <article class="present">
+      <article class="present" id="sleeping-beauty">
         <figure class="photo landscape">
           <img src="photos/sleeping-beauty-2026.png" alt="Official Corn Exchange Newbury artwork for the 2026 Sleeping Beauty pantomime, with the title on a starry purple background" width="960" height="490">
         </figure>
@@ -475,6 +518,57 @@
           <li><span class="lbl">Paid</span><span class="val">December 2025, from last year’s Christmas money. Not taken off this year’s pot</span></li>
         </ul>
       </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Christmas schedule</h2>
+      </div>
+      <p class="note">A plan for the three days, not a spend. Nothing here is taken off the Christmas pot until it is bought.</p>
+
+      <div class="day">
+        <h3>Christmas Eve, Thursday 24 December 2026</h3>
+        <ul class="timetable">
+          <li>
+            <span class="time">2pm</span>
+            <span class="what">Food and drinks at Wetherspoons (The Hatchet Inn), Newbury</span>
+          </li>
+          <li>
+            <span class="time">4pm</span>
+            <span class="what"><a href="#sleeping-beauty">Sleeping Beauty, Corn Exchange Newbury</a></span>
+          </li>
+          <li>
+            <span class="time">After</span>
+            <span class="what">Drinks in Thatcham</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="day">
+        <h3>Christmas Day, Friday 25 December 2026</h3>
+        <ul class="timetable">
+          <li>
+            <span class="time">Dinner</span>
+            <span class="what">At Angie’s or at home</span>
+            <span class="detail">To be confirmed</span>
+          </li>
+          <li>
+            <span class="time">Evening</span>
+            <span class="what">Party, at home or at Angie’s</span>
+            <span class="detail">To be confirmed</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="day">
+        <h3>Boxing Day, Saturday 26 December 2026</h3>
+        <ul class="timetable">
+          <li>
+            <span class="time">2pm</span>
+            <span class="what">Drinks in Thatcham</span>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <section class="panel">
@@ -617,7 +711,7 @@
 
   <script>
   (function () {
-    var SITE_VERSION = '2026-11-29-3';
+    var SITE_VERSION = '2026-11-29-4';
     var KEY = 'xmas-2026-reload-v';
     function check() {
       fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
