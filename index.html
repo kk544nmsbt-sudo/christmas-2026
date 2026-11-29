@@ -199,8 +199,8 @@
     }
 
     .photo.landscape {
-      aspect-ratio: 1200 / 630;
-      background: #7a1830;
+      aspect-ratio: auto;
+      background: #1a1028;
     }
 
     .photo img {
@@ -209,6 +209,10 @@
       height: 100%;
       object-fit: contain;
       object-position: center;
+    }
+
+    .photo.landscape img {
+      height: auto;
     }
 
     article.present h3 {
@@ -455,6 +459,26 @@
 
     <section class="panel">
       <div class="panel-head">
+        <h2>This year’s panto</h2>
+      </div>
+      <p class="note">Paid in December 2025 from last year’s money, so it is not counted in this year’s Christmas pot.</p>
+      <article class="present">
+        <figure class="photo landscape">
+          <img src="photos/sleeping-beauty-2026.png" alt="Official Corn Exchange Newbury artwork for the 2026 Sleeping Beauty pantomime, with the title on a starry purple background" width="960" height="490">
+        </figure>
+        <h3>Sleeping Beauty, Corn Exchange Newbury</h3>
+        <p class="for">Thursday 24 December 2026 at 4pm</p>
+        <ul class="facts">
+          <li><span class="lbl">Tickets</span><span class="val">8 balcony seats: M5, M6, M7, M8, M9, N6, N7 and N8. N8 is at the over-60s price</span></li>
+          <li><span class="lbl">Cost</span><span class="val">£268.50 in total</span></li>
+          <li><span class="lbl">Status</span><span class="val"><span class="badge">Paid</span></span></li>
+          <li><span class="lbl">Paid</span><span class="val">December 2025, from last year’s Christmas money. Not taken off this year’s pot</span></li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
         <h2>Actual money and potential spend</h2>
       </div>
       <div class="metrics">
@@ -576,6 +600,10 @@
           <a href="https://cornexchangenew.com/events/aladdin">Aladdin at the Corn Exchange Newbury</a>
           <span class="src">Corn Exchange Newbury, 26 November 2027 to 1 January 2028</span>
         </li>
+        <li>
+          <a href="https://cornexchangenew.com/events/sleeping-beauty">Sleeping Beauty at the Corn Exchange Newbury</a>
+          <span class="src">Corn Exchange Newbury, 27 November 2026 to 2 January 2027</span>
+        </li>
       </ul>
     </section>
 
@@ -583,13 +611,13 @@
       <p>Last updated 29 November 2026</p>
       <div class="share"><img src="qr.png" alt="QR code for this page" width="110" height="110" loading="lazy"><p>Scan to share this page</p></div>
       <p class="visits"><img src="https://hits.sh/kk544nmsbt-sudo.github.io/christmas-2026.svg?label=Visits&amp;color=143528&amp;labelColor=555555" alt="Visit count" height="24" loading="lazy" referrerpolicy="no-referrer"></p>
-      <p class="small-print">Photos from Dune London’s product page, the Amazon UK listing for the Switch 2 Gold Edition, and the Corn Exchange Newbury Aladdin 2027 event page. Prices are as recorded on the Christmas sheet.</p>
+      <p class="small-print">Photos from Dune London’s product page, the Amazon UK listing for the Switch 2 Gold Edition, and the Corn Exchange Newbury Sleeping Beauty 2026 and Aladdin 2027 event pages. Prices are as recorded on the Christmas sheet.</p>
     </footer>
   </div>
 
   <script>
   (function () {
-    var SITE_VERSION = '2026-11-29-2';
+    var SITE_VERSION = '2026-11-29-3';
     var KEY = 'xmas-2026-reload-v';
     function check() {
       fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
