@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="description" content="Christmas spending for 2026: presents bought, money left in savings, and who is still to buy for.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Christmas 2026">
+  <meta name="theme-color" content="#143528">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="apple-touch-icon.png">
+  <title>Christmas Spending 2026</title>
+  <style>
+    :root {
+      --ink: #1a241c;
+      --muted: #5c665e;
+      --bg: #f6efe4;
+      --card: #fffaf3;
+      --line: #e4d6c3;
+      --green: #143528;
+      --green-mid: #1f4d38;
+      --green-deep: #0c2419;
+      --red: #9b1d1d;
+      --red-soft: #f6e4e0;
+      --gold: #c9a227;
+      --gold-soft: #f6e7b8;
+      --cream: #fff6d8;
+      --booked: #0f6b57;
+      --booked-bg: #e5f4ef;
+      --shadow: 0 1px 3px rgba(20, 53, 40, 0.08);
+      --radius: 16px;
+      --serif: Georgia, "Palatino Linotype", Palatino, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(900px 320px at 50% -80px, rgba(201, 162, 39, 0.22) 0%, transparent 70%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 1.08rem;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .page {
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 1.15rem 0.95rem 2.4rem;
+    }
+
+    h1, h2 { font-family: var(--serif); line-height: 1.15; }
+
+    header.hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(165deg, var(--green-deep) 0%, var(--green) 55%, var(--green-mid) 100%);
+      color: #fffaf3;
+      padding: 1.4rem 1.15rem 1.25rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.1rem;
+      border-bottom: 6px solid var(--gold);
+    }
+
+    header.hero::after {
+      content: "";
+      position: absolute;
+      right: -1.15rem;
+      top: -1.15rem;
+      width: 6.2rem;
+      height: 6.2rem;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffe8a3, var(--gold) 58%, #a67c12);
+      box-shadow: 0 0 0 10px rgba(201, 162, 39, 0.18);
+    }
+
+    header.hero h1,
+    header.hero p,
+    header.hero .stats {
+      position: relative;
+      z-index: 1;
+    }
+
+    header.hero h1 {
+      font-size: clamp(1.8rem, 8vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin: 0 0 0.45rem;
+      padding-right: 4.2rem;
+    }
+
+    header.hero .lede {
+      margin: 0;
+      color: #f6e7b8;
+      font-size: 1.02rem;
+      padding-right: 4.2rem;
+      max-width: 34rem;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.9rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .stats li {
+      background: rgba(255, 250, 243, 0.14);
+      border: 1px solid rgba(255, 250, 243, 0.28);
+      border-radius: 999px;
+      padding: 0.18rem 0.75rem;
+      font-size: 0.92rem;
+      font-weight: 650;
+    }
+
+    .stats li.total {
+      background: var(--gold);
+      color: #2a1a00;
+      border-color: var(--gold);
+    }
+
+    section.panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.05rem 1.05rem 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      margin: 0 0 0.85rem;
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-size: 1.4rem;
+      color: var(--green-deep);
+    }
+
+    .count {
+      margin-left: auto;
+      background: var(--red);
+      color: #fff;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 0.05rem 0.65rem;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    p, li { overflow-wrap: break-word; }
+    p { margin: 0 0 0.7rem; }
+    p:last-child { margin-bottom: 0; }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 700px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    article.present {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo {
+      margin: 0;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+    }
+
+    .photo.landscape {
+      aspect-ratio: 1200 / 630;
+      background: #7a1830;
+    }
+
+    .photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    article.present h3 {
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      line-height: 1.25;
+      margin: 0.65rem 0 0.2rem;
+    }
+
+    .for {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0 0 0.45rem;
+    }
+
+    .facts {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .facts li {
+      display: grid;
+      grid-template-columns: 6.2rem minmax(0, 1fr);
+      gap: 0.35rem 0.6rem;
+      padding: 0.38rem 0;
+      border-top: 1px solid var(--line);
+      font-size: 0.95rem;
+    }
+
+    .facts li:first-child { border-top: 0; }
+    .facts .lbl { color: var(--muted); }
+    .facts .val { font-weight: 650; }
+    .nowrap { white-space: nowrap; }
+
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 0.12rem 0.58rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--booked-bg);
+      color: var(--booked);
+      white-space: nowrap;
+    }
+
+    .money-block { margin: 0 0 1rem; }
+    .money-block:last-of-type { margin-bottom: 0.35rem; }
+
+    .money-head {
+      display: grid;
+      gap: 0.15rem;
+      margin: 0 0 0.35rem;
+      font-weight: 700;
+    }
+
+    .money-head span { color: var(--muted); font-weight: 650; font-variant-numeric: tabular-nums; }
+
+    @media (min-width: 640px) {
+      .money-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.75rem;
+      }
+    }
+
+    .bar {
+      height: 0.85rem;
+      background: #efe4d4;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green-mid), var(--gold));
+    }
+
+    .bar.potential > span {
+      background: linear-gradient(90deg, var(--red), var(--gold));
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+      margin: 0.85rem 0 0.7rem;
+    }
+
+    .metric {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.7rem 0.75rem;
+    }
+
+    .metric .n {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--green-deep);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric .l { color: var(--muted); font-size: 0.88rem; margin-top: 0.1rem; }
+
+    .people {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .people li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.1rem 0.75rem;
+      padding: 0.7rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .people li:first-child { border-top: 0; padding-top: 0.1rem; }
+    .people li:last-child { padding-bottom: 0.1rem; }
+
+    .who { font-weight: 700; font-size: 1.08rem; }
+    .left { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--green-deep); white-space: nowrap; }
+    .who-meta {
+      grid-column: 1 / -1;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .links li {
+      border-top: 1px solid var(--line);
+      padding: 0.7rem 0;
+    }
+
+    .links li:first-child { border-top: 0; padding-top: 0.1rem; }
+    .links li:last-child { padding-bottom: 0.1rem; }
+
+    .links a {
+      color: var(--green-mid);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .links a:hover, .links a:focus-visible { text-decoration: underline; }
+
+    .links .src {
+      display: block;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 400;
+      margin-top: 0.12rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding: 0.5rem 0.5rem 0;
+    }
+
+    footer p { margin: 0.35rem 0; }
+    .small-print { font-size: 0.82rem; }
+    .share { margin: 0.8rem auto 0; text-align: center; }
+    .share img { display: block; margin: 0 auto; }
+    .share p { margin: 0.2rem 0 0; font-size: 0.85rem; }
+    .visits { margin: 0.7rem 0 0; line-height: 0; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <h1>Christmas Spending 2026</h1>
+      <p class="lede">As of Sunday 29 November 2026. Christmas savings of £2,400.00 are in, and the monthly target is met.</p>
+      <ul class="stats">
+        <li>Spent £377.25</li>
+        <li class="total">Left £2,022.75</li>
+        <li>3 presents bought</li>
+      </ul>
+    </header>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Presents bought</h2>
+        <span class="count">3</span>
+      </div>
+      <div class="grid">
+        <article class="present">
+          <figure class="photo">
+            <img src="photos/paicing-black-wide-fit.jpg" alt="Dune London Paicing black wide-fit leather ankle boot, gold-tone side zip and mid block heel" width="1600" height="1920">
+          </figure>
+          <h3>Dune Paicing wide fit leather ankle boots, black, UK 7</h3>
+          <p class="for">For Liz</p>
+          <ul class="facts">
+            <li><span class="lbl">Shop</span><span class="val">Dune London</span></li>
+            <li><span class="lbl">Cost</span><span class="val">£103.00</span></li>
+            <li><span class="lbl">Status</span><span class="val"><span class="badge">Collected</span></span></li>
+            <li><span class="lbl">When</span><span class="val">Collected 29 November 2026 from The Liquor Shop, Thatcham</span></li>
+            <li><span class="lbl">Paid</span><span class="val">Trading 212 Apple Pay, from Christmas savings. Order C302272454</span></li>
+          </ul>
+        </article>
+
+        <article class="present">
+          <figure class="photo">
+            <img src="photos/star-wars-outlaws-gold-switch2.jpg" alt="Nintendo Switch 2 box for Star Wars Outlaws Gold Edition, marked as a game-key card" width="927" height="1500">
+          </figure>
+          <h3>Star Wars Outlaws Gold Edition (Nintendo Switch 2)</h3>
+          <p class="for">For Rich, present from Liz</p>
+          <ul class="facts">
+            <li><span class="lbl">Shop</span><span class="val">Amazon</span></li>
+            <li><span class="lbl">Cost</span><span class="val">£24.00</span></li>
+            <li><span class="lbl">Status</span><span class="val"><span class="badge">Delivered</span></span></li>
+            <li><span class="lbl">When</span><span class="val">Delivered 27 November 2026</span></li>
+            <li><span class="lbl">Notes</span><span class="val">Game-key card, not a full cartridge. Order ending 9559</span></li>
+          </ul>
+        </article>
+
+        <article class="present">
+          <figure class="photo landscape">
+            <img src="photos/aladdin-2027.png" alt="Official Corn Exchange Newbury artwork for the 2027 Aladdin pantomime, with the title and a gold lamp" width="1200" height="630">
+          </figure>
+          <h3>Aladdin, Corn Exchange Newbury</h3>
+          <p class="for">Friday 24 December 2027 at 4pm</p>
+          <ul class="facts">
+            <li><span class="lbl">Tickets</span><span class="val">7 full-price balcony seats: M5, M6, M7, M8, M9, N6 and N7</span></li>
+            <li><span class="lbl">Cost</span><span class="val">£35.75 each including the £1.25 fee, £250.25 in total</span></li>
+            <li><span class="lbl">Status</span><span class="val"><span class="badge">Ordered</span></span></li>
+            <li><span class="lbl">When</span><span class="val">E-tickets emailed 29 November 2026. Order <span class="nowrap">26-5U-5Y7X</span></span></li>
+            <li><span class="lbl">Paid</span><span class="val">From Christmas savings. Transferred Cash ISA to Trading 212 Invest, then paid, because you can’t spend directly from the Cash ISA</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Actual money and potential spend</h2>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <div class="n">£377.25</div>
+          <div class="l">Actual spent so far</div>
+        </div>
+        <div class="metric">
+          <div class="n">£2,022.75</div>
+          <div class="l">Actual left now</div>
+        </div>
+        <div class="metric">
+          <div class="n">£2,040.25</div>
+          <div class="l">Potential spent in total</div>
+        </div>
+        <div class="metric">
+          <div class="n">£359.75</div>
+          <div class="l">Provisional leftover</div>
+        </div>
+      </div>
+
+      <div class="money-block">
+        <div class="money-head">Actual<span>£377.25 of £2,400.00 in</span></div>
+        <div class="bar" aria-hidden="true"><span style="width:15.72%"></span></div>
+      </div>
+      <div class="money-block">
+        <div class="money-head">If every remaining gift budget and the food guess are spent<span>£2,040.25 of £2,400.00</span></div>
+        <div class="bar potential" aria-hidden="true"><span style="width:85.01%"></span></div>
+      </div>
+      <p class="note">Christmas savings money in is £2,400.00. That is £100 each from Rich and Liz every month; Liz’s December £100 was paid early on 25 November, and Rich’s December £100 was paid on 29 November. The actual left figure matches the Cash ISA Christmas pot. The food and drinks budget of £500.00 is a guess for now and is not taken off the pot until it is bought. Potential spent is actual spent, plus the £1,163.00 still in per-person gift budgets, plus that £500.00 food guess.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Still to buy for</h2>
+      </div>
+      <p class="note">Gift budgets total £1,290.00. £1,163.00 is still left across the people below.</p>
+      <ul class="people">
+        <li>
+          <span class="who">Matthew</span><span class="left">£200.00 left</span>
+          <span class="who-meta">Budget £200.00 · spent £0.00</span>
+        </li>
+        <li>
+          <span class="who">Harry</span><span class="left">£200.00 left</span>
+          <span class="who-meta">Budget £200.00 · spent £0.00</span>
+        </li>
+        <li>
+          <span class="who">Ben</span><span class="left">£200.00 left</span>
+          <span class="who-meta">Budget £200.00 · spent £0.00</span>
+        </li>
+        <li>
+          <span class="who">Liz</span><span class="left">£97.00 left</span>
+          <span class="who-meta">Budget £200.00 · spent £103.00</span>
+        </li>
+        <li>
+          <span class="who">Rich</span><span class="left">£176.00 left</span>
+          <span class="who-meta">Budget £200.00 · spent £24.00</span>
+        </li>
+        <li>
+          <span class="who">Keeva</span><span class="left">£50.00 left</span>
+          <span class="who-meta">Budget £50.00 · spent £0.00</span>
+        </li>
+        <li>
+          <span class="who">Faith</span><span class="left">£50.00 left</span>
+          <span class="who-meta">Budget £50.00 · spent £0.00</span>
+        </li>
+        <li>
+          <span class="who">Eamonn</span><span class="left">£30.00 left</span>
+          <span class="who-meta">Budget £30.00 · spent £0.00</span>
+        </li>
+        <li>
+          <span class="who">Clive</span><span class="left">£20.00 left</span>
+          <span class="who-meta">Budget £20.00 · spent £0.00</span>
+        </li>
+        <li>
+          <span class="who">Lynn</span><span class="left">£40.00 left</span>
+          <span class="who-meta">Budget £40.00 · spent £0.00</span>
+        </li>
+        <li>
+          <span class="who">Cliff</span><span class="left">£40.00 left</span>
+          <span class="who-meta">Budget £40.00 · spent £0.00</span>
+        </li>
+        <li>
+          <span class="who">Rob</span><span class="left">£20.00 left</span>
+          <span class="who-meta">Budget £20.00 · spent £0.00</span>
+        </li>
+        <li>
+          <span class="who">Trish</span><span class="left">£20.00 left</span>
+          <span class="who-meta">Budget £20.00 · spent £0.00</span>
+        </li>
+        <li>
+          <span class="who">Rebecca</span><span class="left">£20.00 left</span>
+          <span class="who-meta">Budget £20.00 · spent £0.00</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Food and drinks</h2>
+      </div>
+      <p>The budget is a £500.00 guess for now. Nothing has been bought yet, as of 29 November 2026, so none of it has been taken off the Christmas pot.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Links</h2>
+      </div>
+      <ul class="links">
+        <li>
+          <a href="https://www.dunelondon.com/paicing-wide-fit-block-heel-side-zip-ankle-boots-black-1178506690005484.html">Paicing wide fit leather ankle boots in black</a>
+          <span class="src">Dune London</span>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.uk/Star-Wars-Outlaws-Gold-Switch/dp/B0F7L6WQV1">Star Wars Outlaws Gold Edition for Switch 2</a>
+          <span class="src">Amazon UK</span>
+        </li>
+        <li>
+          <a href="https://cornexchangenew.com/events/aladdin">Aladdin at the Corn Exchange Newbury</a>
+          <span class="src">Corn Exchange Newbury, 26 November 2027 to 1 January 2028</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>Last updated 29 November 2026</p>
+      <div class="share"><img src="qr.png" alt="QR code for this page" width="110" height="110" loading="lazy"><p>Scan to share this page</p></div>
+      <p class="visits"><img src="https://hits.sh/kk544nmsbt-sudo.github.io/christmas-2026.svg?label=Visits&amp;color=143528&amp;labelColor=555555" alt="Visit count" height="24" loading="lazy" referrerpolicy="no-referrer"></p>
+      <p class="small-print">Photos from Dune London’s product page, the Amazon UK listing for the Switch 2 Gold Edition, and the Corn Exchange Newbury Aladdin 2027 event page. Prices are as recorded on the Christmas sheet.</p>
+    </footer>
+  </div>
+
+  <script>
+  (function () {
+    var SITE_VERSION = '2026-11-29-2';
+    var KEY = 'xmas-2026-reload-v';
+    function check() {
+      fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.version || d.version === SITE_VERSION) return;
+          try { if (sessionStorage.getItem(KEY) === d.version) return; sessionStorage.setItem(KEY, d.version); } catch (e) {}
+          location.replace(location.pathname + '?v=' + encodeURIComponent(d.version));
+        })
+        .catch(function () {});
+    }
+    check();
+    window.addEventListener('pageshow', function (e) { if (e.persisted) check(); });
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') check(); });
+  })();
+  </script>
+</body>
+</html>
