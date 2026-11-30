@@ -166,6 +166,143 @@
 
     #sleeping-beauty { scroll-margin-top: 0.8rem; }
 
+    #aladdin { scroll-margin-top: 0.8rem; }
+
+    .tickets {
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--line);
+    }
+    .tickets h4 {
+      margin: 0 0 0.55rem;
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      color: var(--green-deep);
+    }
+    .tickets-lock p { margin: 0 0 0.55rem; }
+    .pin-form {
+      display: flex;
+      gap: 0.5rem;
+      margin: 0 0 0.4rem;
+    }
+    .pin-input {
+      flex: 1;
+      min-width: 0;
+      font-size: 1.1rem;
+      letter-spacing: 0.18em;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .pin-form button {
+      background: var(--green);
+      color: #fffaf3;
+      border: 0;
+      border-radius: 10px;
+      padding: 0.55rem 0.9rem;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+    .pin-form button:disabled { opacity: 0.6; cursor: wait; }
+    .pin-hint {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .pin-error {
+      margin: 0.4rem 0 0;
+      color: var(--red);
+      font-size: 0.92rem;
+      font-weight: 650;
+    }
+    .tickets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+    @media (min-width: 700px) {
+      .tickets-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .ticket-card {
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 0.5rem 0.45rem 0.45rem;
+      text-align: center;
+      color: inherit;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      cursor: pointer;
+      font: inherit;
+    }
+    .ticket-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #fff;
+      image-rendering: pixelated;
+    }
+    .ticket-card span {
+      display: block;
+      margin-top: 0.3rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    body.ticket-zoom-open { overflow: hidden; }
+    .ticket-zoom {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      padding: 1.1rem 0.8rem 1.3rem;
+      background: rgba(12, 36, 25, 0.92);
+    }
+    .ticket-zoom[hidden] { display: none; }
+    .ticket-zoom img {
+      width: min(92vw, 28rem);
+      height: auto;
+      background: #fff;
+      border-radius: 8px;
+      image-rendering: pixelated;
+    }
+    .ticket-zoom-label {
+      margin: 0;
+      color: #fffaf3;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .ticket-zoom-close {
+      position: absolute;
+      top: 0.7rem;
+      right: 0.7rem;
+      background: #fffaf3;
+      color: var(--green-deep);
+      border: 0;
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .day { margin: 0 0 1.15rem; }
     .day:last-child { margin-bottom: 0; }
     .day h3 {
@@ -443,92 +580,9 @@
       <ul class="stats">
         <li>Spent £402.23</li>
         <li class="total">Left £1,997.77</li>
-        <li>5 presents bought</li>
+        <li>4 presents bought</li>
       </ul>
     </header>
-
-    <section class="panel">
-      <div class="panel-head">
-        <h2>Presents bought</h2>
-        <span class="count">5</span>
-      </div>
-      <div class="grid">
-        <article class="present">
-          <figure class="photo">
-            <img src="photos/star-wars-outlaws-gold-switch2.jpg" alt="Nintendo Switch 2 box for Star Wars Outlaws Gold Edition, marked as a game-key card" width="927" height="1500">
-          </figure>
-          <h3>Star Wars Outlaws Gold Edition (Nintendo Switch 2)</h3>
-          <p class="for">For Rich, present from Liz</p>
-          <ul class="facts">
-            <li><span class="lbl">Shop</span><span class="val">Amazon</span></li>
-            <li><span class="lbl">Cost</span><span class="val">£24.00</span></li>
-            <li><span class="lbl">Status</span><span class="val"><span class="badge">Delivered</span></span></li>
-            <li><span class="lbl">When</span><span class="val">Delivered 27 November 2026</span></li>
-            <li><span class="lbl">Notes</span><span class="val">Game-key card, not a full cartridge. Order ending 9559</span></li>
-          </ul>
-        </article>
-
-        <article class="present">
-          <figure class="photo">
-            <img src="photos/paicing-black-wide-fit.jpg" alt="Dune London Paicing black wide-fit leather ankle boot, gold-tone side zip and mid block heel" width="1600" height="1920">
-          </figure>
-          <h3>Dune Paicing wide fit leather ankle boots, black, UK 7</h3>
-          <p class="for">For Liz</p>
-          <ul class="facts">
-            <li><span class="lbl">Shop</span><span class="val">Dune London</span></li>
-            <li><span class="lbl">Cost</span><span class="val">£103.00</span></li>
-            <li><span class="lbl">Status</span><span class="val"><span class="badge">Collected</span></span></li>
-            <li><span class="lbl">When</span><span class="val">Collected 29 November 2026 from The Liquor Shop, Thatcham</span></li>
-            <li><span class="lbl">Paid</span><span class="val">Trading 212 Apple Pay, from Christmas savings. Order C302272454</span></li>
-          </ul>
-        </article>
-
-        <article class="present">
-          <figure class="photo">
-            <img src="photos/barratt-jelly-babies-3kg.jpg" alt="A 3 kilogram box of Barratt Jelly Babies" width="1698" height="2560">
-          </figure>
-          <h3>Barratt Jelly Babies 3 Kg</h3>
-          <p class="for">For Cliff</p>
-          <ul class="facts">
-            <li><span class="lbl">Shop</span><span class="val">Amazon</span></li>
-            <li><span class="lbl">Cost</span><span class="val">£15.99</span></li>
-            <li><span class="lbl">Status</span><span class="val"><span class="badge">Ordered</span></span></li>
-            <li><span class="lbl">When</span><span class="val">Amazon says arriving Wednesday 2 December 2026</span></li>
-            <li><span class="lbl">Paid</span><span class="val">Paid on Trading 212 card, with the money transferred from Christmas savings. Order ending 7121</span></li>
-          </ul>
-        </article>
-
-        <article class="present">
-          <figure class="photo">
-            <img src="photos/acual-round-banneton-proofing-basket.jpg" alt="Acual 23cm round rattan banneton proofing basket with linen lining and scraper" width="1600" height="2000">
-          </figure>
-          <h3>Acual Round Banneton Proofing Basket with Linen Lining &amp; Scraper, 23cm x 8cm</h3>
-          <p class="for">For Lynn</p>
-          <ul class="facts">
-            <li><span class="lbl">Shop</span><span class="val">Amazon</span></li>
-            <li><span class="lbl">Cost</span><span class="val">£8.99</span></li>
-            <li><span class="lbl">Status</span><span class="val"><span class="badge">Ordered</span></span></li>
-            <li><span class="lbl">When</span><span class="val">Amazon says arriving Thursday 3 December 2026</span></li>
-            <li><span class="lbl">Paid</span><span class="val">Paid on Trading 212 card, with the money transferred from Christmas savings. Order ending 9541</span></li>
-          </ul>
-        </article>
-
-        <article class="present">
-          <figure class="photo landscape">
-            <img src="photos/aladdin-2027.png" alt="Official Corn Exchange Newbury artwork for the 2027 Aladdin pantomime, with the title and a gold lamp" width="1200" height="630">
-          </figure>
-          <h3>Aladdin, Corn Exchange Newbury</h3>
-          <p class="for">Friday 24 December 2027 at 4pm</p>
-          <ul class="facts">
-            <li><span class="lbl">Tickets</span><span class="val">7 full-price balcony seats: M5, M6, M7, M8, M9, N6 and N7</span></li>
-            <li><span class="lbl">Cost</span><span class="val">£35.75 each including the £1.25 fee, £250.25 in total</span></li>
-            <li><span class="lbl">Status</span><span class="val"><span class="badge">Ordered</span></span></li>
-            <li><span class="lbl">When</span><span class="val">E-tickets emailed 29 November 2026. Order <span class="nowrap">26-5U-5Y7X</span></span></li>
-            <li><span class="lbl">Paid</span><span class="val">From Christmas savings. Transferred Cash ISA to Trading 212 Invest, then paid, because you can’t spend directly from the Cash ISA</span></li>
-          </ul>
-        </article>
-      </div>
-    </section>
 
     <section class="panel">
       <div class="panel-head">
@@ -547,7 +601,59 @@
           <li><span class="lbl">Status</span><span class="val"><span class="badge">Paid</span></span></li>
           <li><span class="lbl">Paid</span><span class="val">December 2025, from last year’s Christmas money. Not taken off this year’s pot</span></li>
         </ul>
-      </article>
+      
+          <div class="tickets" data-show="sleeping-beauty">
+            <h4>Tickets</h4>
+            <div class="tickets-lock">
+              <p>Enter the PIN to show the tickets.</p>
+              <form class="pin-form" action="#">
+                <label class="visually-hidden" for="pin-sleeping-beauty">PIN</label>
+                <input id="pin-sleeping-beauty" class="pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" autocapitalize="off" spellcheck="false">
+                <button type="submit">Show tickets</button>
+              </form>
+              <p class="pin-hint">Hint: Same as iPhone</p>
+              <p class="pin-error" hidden>That PIN isn’t right. Try again.</p>
+            </div>
+            <div class="tickets-grid" hidden></div>
+            <noscript><p class="note">Turn on JavaScript to show the tickets.</p></noscript>
+          </div>
+        </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Next year’s panto</h2>
+      </div>
+      <article class="present" id="aladdin">
+          <figure class="photo landscape">
+            <img src="photos/aladdin-2027.png" alt="Official Corn Exchange Newbury artwork for the 2027 Aladdin pantomime, with the title and a gold lamp" width="1200" height="630">
+          </figure>
+          <h3>Aladdin, Corn Exchange Newbury</h3>
+          <p class="for">Friday 24 December 2027 at 4pm</p>
+          <ul class="facts">
+            <li><span class="lbl">Tickets</span><span class="val">7 full-price balcony seats: M5, M6, M7, M8, M9, N6 and N7</span></li>
+            <li><span class="lbl">Cost</span><span class="val">£35.75 each including the £1.25 fee, £250.25 in total</span></li>
+            <li><span class="lbl">Status</span><span class="val"><span class="badge">Ordered</span></span></li>
+            <li><span class="lbl">When</span><span class="val">E-tickets emailed 29 November 2026. Order <span class="nowrap">26-5U-5Y7X</span></span></li>
+            <li><span class="lbl">Paid</span><span class="val">From Christmas savings. Transferred Cash ISA to Trading 212 Invest, then paid, because you can’t spend directly from the Cash ISA</span></li>
+          </ul>
+        
+          <div class="tickets" data-show="aladdin">
+            <h4>Tickets</h4>
+            <div class="tickets-lock">
+              <p>Enter the PIN to show the tickets.</p>
+              <form class="pin-form" action="#">
+                <label class="visually-hidden" for="pin-aladdin">PIN</label>
+                <input id="pin-aladdin" class="pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" autocapitalize="off" spellcheck="false">
+                <button type="submit">Show tickets</button>
+              </form>
+              <p class="pin-hint">Hint: Same as iPhone</p>
+              <p class="pin-error" hidden>That PIN isn’t right. Try again.</p>
+            </div>
+            <div class="tickets-grid" hidden></div>
+            <noscript><p class="note">Turn on JavaScript to show the tickets.</p></noscript>
+          </div>
+        </article>
     </section>
 
     <section class="panel">
@@ -739,6 +845,74 @@
       </ul>
     </section>
 
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Presents bought</h2>
+        <span class="count">4</span>
+      </div>
+      <div class="grid">
+        <article class="present">
+          <figure class="photo">
+            <img src="photos/star-wars-outlaws-gold-switch2.jpg" alt="Nintendo Switch 2 box for Star Wars Outlaws Gold Edition, marked as a game-key card" width="927" height="1500">
+          </figure>
+          <h3>Star Wars Outlaws Gold Edition (Nintendo Switch 2)</h3>
+          <p class="for">For Rich, present from Liz</p>
+          <ul class="facts">
+            <li><span class="lbl">Shop</span><span class="val">Amazon</span></li>
+            <li><span class="lbl">Cost</span><span class="val">£24.00</span></li>
+            <li><span class="lbl">Status</span><span class="val"><span class="badge">Delivered</span></span></li>
+            <li><span class="lbl">When</span><span class="val">Delivered 27 November 2026</span></li>
+            <li><span class="lbl">Notes</span><span class="val">Game-key card, not a full cartridge. Order ending 9559</span></li>
+          </ul>
+        </article>
+
+        <article class="present">
+          <figure class="photo">
+            <img src="photos/paicing-black-wide-fit.jpg" alt="Dune London Paicing black wide-fit leather ankle boot, gold-tone side zip and mid block heel" width="1600" height="1920">
+          </figure>
+          <h3>Dune Paicing wide fit leather ankle boots, black, UK 7</h3>
+          <p class="for">For Liz</p>
+          <ul class="facts">
+            <li><span class="lbl">Shop</span><span class="val">Dune London</span></li>
+            <li><span class="lbl">Cost</span><span class="val">£103.00</span></li>
+            <li><span class="lbl">Status</span><span class="val"><span class="badge">Collected</span></span></li>
+            <li><span class="lbl">When</span><span class="val">Collected 29 November 2026 from The Liquor Shop, Thatcham</span></li>
+            <li><span class="lbl">Paid</span><span class="val">Trading 212 Apple Pay, from Christmas savings. Order C302272454</span></li>
+          </ul>
+        </article>
+
+        <article class="present">
+          <figure class="photo">
+            <img src="photos/barratt-jelly-babies-3kg.jpg" alt="A 3 kilogram box of Barratt Jelly Babies" width="1698" height="2560">
+          </figure>
+          <h3>Barratt Jelly Babies 3 Kg</h3>
+          <p class="for">For Cliff</p>
+          <ul class="facts">
+            <li><span class="lbl">Shop</span><span class="val">Amazon</span></li>
+            <li><span class="lbl">Cost</span><span class="val">£15.99</span></li>
+            <li><span class="lbl">Status</span><span class="val"><span class="badge">Ordered</span></span></li>
+            <li><span class="lbl">When</span><span class="val">Amazon says arriving Wednesday 2 December 2026</span></li>
+            <li><span class="lbl">Paid</span><span class="val">Paid on Trading 212 card, with the money transferred from Christmas savings. Order ending 7121</span></li>
+          </ul>
+        </article>
+
+        <article class="present">
+          <figure class="photo">
+            <img src="photos/acual-round-banneton-proofing-basket.jpg" alt="Acual 23cm round rattan banneton proofing basket with linen lining and scraper" width="1600" height="2000">
+          </figure>
+          <h3>Acual Round Banneton Proofing Basket with Linen Lining &amp; Scraper, 23cm x 8cm</h3>
+          <p class="for">For Lynn</p>
+          <ul class="facts">
+            <li><span class="lbl">Shop</span><span class="val">Amazon</span></li>
+            <li><span class="lbl">Cost</span><span class="val">£8.99</span></li>
+            <li><span class="lbl">Status</span><span class="val"><span class="badge">Ordered</span></span></li>
+            <li><span class="lbl">When</span><span class="val">Amazon says arriving Thursday 3 December 2026</span></li>
+            <li><span class="lbl">Paid</span><span class="val">Paid on Trading 212 card, with the money transferred from Christmas savings. Order ending 9541</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
     <footer>
       <p>Last updated 30 November 2026</p>
       <div class="share"><img src="qr.png" alt="QR code for this page" width="110" height="110" loading="lazy"><p>Scan to share this page</p></div>
@@ -749,7 +923,7 @@
 
   <script>
   (function () {
-    var SITE_VERSION = '2026-11-30-1';
+    var SITE_VERSION = '2026-11-30-2';
     var KEY = 'xmas-2026-reload-v';
     function check() {
       fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
@@ -766,5 +940,12 @@
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') check(); });
   })();
   </script>
+
+  <div class="ticket-zoom" hidden>
+    <button type="button" class="ticket-zoom-close">Close</button>
+    <img alt="" width="800" height="800">
+    <p class="ticket-zoom-label"></p>
+  </div>
+  <script src="tickets.js" defer></script>
 </body>
 </html>
